@@ -9,9 +9,6 @@ from .schemas import SymptomIn
 
 STATIC_DIR = Path(__file__).resolve().parent.parent / "static"
 
-# create_app is a function that builds and returns the FastAPI app, 
-# rather than an app object that already exists. --factory tells uvicorn to call that function to get the app, 
-# instead of looking for a ready-made app variable.
 
 def create_app(db_path: str | None = None) -> FastAPI:
     repo = SymptomRepository(db_path or os.getenv("HEALTHTRACK_DB", "healthtrack.db"))
